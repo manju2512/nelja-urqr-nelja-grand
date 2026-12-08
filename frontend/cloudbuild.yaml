@@ -1,0 +1,19 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'asia-south1-docker.pkg.dev/nelja-urqr/nelja/frontend:latest'
+      - '--build-arg'
+      - 'NEXT_PUBLIC_API_URL=${_API_URL}'
+      - '--build-arg'
+      - 'NEXT_PUBLIC_CENTRIFUGO_URL=${_WS_URL}'
+      - '--build-arg'
+      - 'NEXT_PUBLIC_ENABLE_DEMO_PAYMENT=${_DEMO}'
+      - '.'
+images:
+  - 'asia-south1-docker.pkg.dev/nelja-urqr/nelja/frontend:latest'
+substitutions:
+  _API_URL: 'http://localhost:8080'
+  _WS_URL: ''
+  _DEMO: 'false'

@@ -56,6 +56,7 @@ interface SettledBillSnapshot {
   totalTax: number;
   cgst: number;
   sgst: number;
+  discount?: number;
   grandTotal: number;
   method: PayMethod;
   cashTendered: number;

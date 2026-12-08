@@ -270,7 +270,7 @@ export function ScreenM3TableSheet({
   // Derive true table occupancy from presence of active tickets/items or running bill
   const rawGroupBill = groupTables.reduce((s, t) => s + (t.currentBill || 0), 0);
   const isVacant =
-    table.status === 'VACANT' &&
+    table?.status === 'VACANT' &&
     allTableOrderedItems.length === 0 &&
     tickets.length === 0 &&
     rawGroupBill === 0;
@@ -281,7 +281,7 @@ export function ScreenM3TableSheet({
   });
 
   // Dynamic capacity & bill calculations — sum across ALL group members
-  const totalChairs = groupTables.reduce((sum, t) => sum + (t.capacity || 4), 0) || (table.capacity || 4);
+  const totalChairs = groupTables.reduce((sum, t) => sum + (t.capacity || 4), 0) || (table?.capacity || 4);
   const itemsSubtotal = allTableOrderedItems.reduce((sum, it) => sum + it.totalPrice, 0);
   const groupBill = isVacant ? 0 : rawGroupBill;
 
