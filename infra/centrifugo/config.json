@@ -1,0 +1,40 @@
+{
+  "allowed_origins": ["http://localhost:3001", "http://127.0.0.1:3001"],
+  "allow_anonymous_connect_without_token": true,
+  "allow_subscribe_for_client": true,
+  "allow_subscribe_for_anonymous": true,
+  "namespaces": [
+    {
+      "name": "floor",
+      "presence": true,
+      "history_size": 50,
+      "history_ttl": "300s",
+      "allow_subscribe_for_client": true,
+      "allow_subscribe_for_anonymous": true
+    },
+    {
+      "name": "kitchen",
+      "presence": true,
+      "history_size": 50,
+      "history_ttl": "300s",
+      "allow_subscribe_for_client": true,
+      "allow_subscribe_for_anonymous": true
+    },
+    {
+      "name": "manager",
+      "presence": true,
+      "history_size": 50,
+      "history_ttl": "300s",
+      "allow_subscribe_for_client": true,
+      "allow_subscribe_for_anonymous": true
+    },
+    {
+      "name": "table",
+      "presence": true,
+      "history_size": 50,
+      "history_ttl": "300s",
+      "allow_subscribe_for_client": true,
+      "allow_subscribe_for_anonymous": true
+    }
+  ]
+}

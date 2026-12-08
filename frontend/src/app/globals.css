@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap');
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-app: #0F0E0C;
+  --bg-surface: #181614;
+  --text-primary: #FAF7F2;
+  --text-secondary: #D6D3D1;
+  --text-muted: #A8A29E;
+  --brand-terracotta: #D97706;
+  --brand-gold: #F59E0B;
+}
+
+.font-serif-luxury {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #0F0E0C;
+  color: #FAF7F2;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -webkit-touch-callout: none;
+  overscroll-behavior-y: none;
+}
+
+/* Fix input, textarea, and select text colors globally */
+input,
+textarea,
+select {
+  color: #0F172A !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94A3B8 !important;
+}
+
+/* Ensure manager portal views and light backgrounds default to dark high-contrast text */
+.manager-portal {
+  color: #0F172A;
+}
+
+.manager-portal button:not([class*="text-"]):not([class*="bg-[#9C3D1E]"]):not([class*="bg-stone-900"]):not([class*="bg-slate-900"]) {
+  color: #0F172A;
+}
+
+.manager-portal span:not([class*="text-"]):not([class*="bg-[#9C3D1E]"]) {
+  color: inherit;
+}
+
+/* GPU Hardware Layer Promotion for Silky Transitions */
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  will-change: transform, opacity;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Glassmorphism & Soft Elevation */
+.glass-header {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.glass-footer {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+/* Mobile Frame Wireframe Housing */
+.phone-mockup {
+  width: 380px;
+  height: 800px;
+  background: #ffffff;
+  border: 4px solid #2C1810;
+  border-radius: 40px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Inner Screen Housing */
+.screen-housing {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow-y: auto;
+  background: #FAF8F5;
+  position: relative;
+  font-size: 13px;
+  color: #0f172a;
+}
+
+/* Vaul Bottom Sheet Styles */
+/* ── 80mm Thermal Receipt Print Styles ────────────────────────── */
+@media print {
+  body.printing-thermal-receipt * {
+    visibility: hidden;
+  }
+  #thermal-receipt,
+  #thermal-receipt * {
+    visibility: visible;
+  }
+  #thermal-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    padding: 4mm;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    color: #000;
+    background: #fff;
+  }
+}
+
+/* ── Dynamic Theme Utility Classes ────────────────────────────── */
+.phone-mockup.dark-theme {
+  color: #F8FAFC !important;
+}
+
+.phone-mockup.dark-theme input {
+  background-color: #161B22 !important;
+  color: #F8FAFC !important;
+  border-color: #30363D !important;
+}
+
+.phone-mockup.dark-theme input::placeholder {
+  color: #8B949E !important;
+}
+
+.phone-mockup.dark-theme .bg-white {
+  background-color: #161B22 !important;
+  color: #F8FAFC !important;
+}
+
+.phone-mockup.dark-theme .text-slate-900,
+.phone-mockup.dark-theme .text-slate-800,
+.phone-mockup.dark-theme .text-stone-900 {
+  color: #F8FAFC !important;
+}
+
+.phone-mockup.dark-theme .text-slate-700,
+.phone-mockup.dark-theme .text-slate-600,
+.phone-mockup.dark-theme .text-\[\#5B5049\] {
+  color: #CBD5E1 !important;
+}
+
+.phone-mockup.dark-theme .text-slate-500,
+.phone-mockup.dark-theme .text-stone-500 {
+  color: #94A3B8 !important;
+}
+
+.phone-mockup.dark-theme .border-slate-200,
+.phone-mockup.dark-theme .border-slate-100,
+.phone-mockup.dark-theme .border-\[\#E8D5C3\],
+.phone-mockup.dark-theme .border-orange-200 {
+  border-color: #30363D !important;
+}
+
+.phone-mockup.dark-theme .bg-slate-50,
+.phone-mockup.dark-theme .bg-stone-50,
+.phone-mockup.dark-theme .bg-\[\#FFFCF7\],
+.phone-mockup.dark-theme .bg-\[\#FAF8F5\] {
+  background-color: #0D1117 !important;
+}
+
+

@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+backend/target/
+peak-load-report.json
+*.log
+.DS_Store
+.idea/
+.vscode/
