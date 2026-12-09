@@ -261,18 +261,19 @@ function CustomerJourneyContent() {
       .then((res) => res.json())
       .then((data) => {
         // Tamper or Invalid Signature Detection
+        const errCode = data.code || data.error;
         if (
           data.isTampered ||
-          data.error === 'SIGNATURE_REQUIRED' ||
-          data.error === 'INVALID_SIGNATURE' ||
-          data.error === 'INVALID_TABLE' ||
-          data.error === 'INVALID_SEAT'
+          errCode === 'SIGNATURE_REQUIRED' ||
+          errCode === 'INVALID_SIGNATURE' ||
+          errCode === 'INVALID_TABLE' ||
+          errCode === 'INVALID_SEAT'
         ) {
           setTamperConflict({
             isOpen: true,
             table: cleanTable,
             seat: parsedSeat,
-            message: data.message || 'Physical table QR verification required.',
+            message: data.message || data.error || 'Physical table QR verification required.',
           });
           return;
         }

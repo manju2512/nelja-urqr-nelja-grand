@@ -82,6 +82,7 @@ export default function QRDeckPage() {
 
   const [baseUrl, setBaseUrl] = useState('');
   const [signatures, setSignatures] = useState<Record<string, Record<number, string>>>({});
+  const [sigState, setSigState] = useState<'loading' | 'ready' | 'failed'>('loading');
   const [qrImages, setQrImages] = useState<Record<string, string>>({});
 
   useEffect(() => {
@@ -93,9 +94,12 @@ export default function QRDeckPage() {
         .then((data) => {
           if (data?.signatures) {
             setSignatures(data.signatures);
+            setSigState('ready');
+          } else {
+            setSigState('failed');
           }
         })
-        .catch(() => {});
+        .catch(() => setSigState('failed'));
     }
   }, []);
 
@@ -203,6 +207,22 @@ export default function QRDeckPage() {
           </div>
         </div>
       </header>
+
+      {/* Unsigned-QR guard: never let dead QR codes be printed silently */}
+      {sigState !== 'ready' && (
+        <div className="print:hidden border-b border-red-200 bg-red-50 px-6 py-3">
+          <p className="text-sm font-bold text-red-800">
+            {sigState === 'loading'
+              ? 'Loading QR signatures…'
+              : 'QR signatures unavailable — the codes below will NOT work.'}
+          </p>
+          {sigState === 'failed' && (
+            <p className="mt-1 text-xs font-semibold text-red-700">
+              Sign in on the Manager portal, then reload this page. Unsigned QR codes are rejected by the backend with SIGNATURE_REQUIRED.
+            </p>
+          )}
+        </div>
+      )}
 
       {/* Filter Chips Bar */}
       <div className="print:hidden border-b border-slate-200 bg-white px-6 py-2.5 flex items-center justify-between gap-4 overflow-x-auto">

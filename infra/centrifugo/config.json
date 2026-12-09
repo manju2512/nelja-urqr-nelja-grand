@@ -1,5 +1,5 @@
 {
-  "allowed_origins": ["https://nelja-frontend-jvsdibp3yq-el.a.run.app"],
+  "allowed_origins": ["*"],
   "allow_anonymous_connect_without_token": true,
   "allow_subscribe_for_client": true,
   "allow_subscribe_for_anonymous": true,
